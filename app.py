@@ -386,10 +386,21 @@ def render_task_2(cleaned_df):
     s4.metric("Average Study Hours", f"{filtered_df['Hours_Studied'].mean():.2f}")
 
     st.subheader("Visualizations")
+
+    def create_chart():
+        return plt.subplots(figsize=(6, 4.5), dpi=150, layout="constrained")
+
+    def display_chart(fig):
+        buf = io.BytesIO()
+        fig.savefig(buf, format="png", dpi=150)
+        buf.seek(0)
+        st.image(buf, width="stretch")
+        plt.close(fig)
+
     c1, c2 = st.columns(2)
 
     with c1:
-        fig1, ax1 = plt.subplots(figsize=(6, 4))
+        fig1, ax1 = create_chart()
         gender_avg = filtered_df.groupby("Gender")["Exam_Score"].mean()
         bars = ax1.bar(gender_avg.index, gender_avg.values, color=["steelblue", "coral"])
         ax1.set_title("Average Exam Score by Gender")
@@ -404,11 +415,10 @@ def render_task_2(cleaned_df):
                 f"{height:.2f}",
                 ha="center",
             )
-        st.pyplot(fig1)
-        plt.close(fig1)
+        display_chart(fig1)
 
     with c2:
-        fig2, ax2 = plt.subplots(figsize=(6, 4))
+        fig2, ax2 = create_chart()
         score_dist = filtered_df["performance_category"].value_counts()
         wedges, texts, autotexts = ax2.pie(
             score_dist.values,
@@ -423,13 +433,12 @@ def render_task_2(cleaned_df):
             loc="best",
         )
         ax2.set_title("Distribution of Student Examination Scores")
-        st.pyplot(fig2)
-        plt.close(fig2)
+        display_chart(fig2)
 
     c3, c4 = st.columns(2)
 
     with c3:
-        fig3, ax3 = plt.subplots(figsize=(6, 4))
+        fig3, ax3 = create_chart()
         ax3.hist(
             filtered_df["Exam_Score"],
             bins=20,
@@ -439,11 +448,10 @@ def render_task_2(cleaned_df):
         ax3.set_title("Histogram of Student Examination Scores")
         ax3.set_xlabel("Exam Score")
         ax3.set_ylabel("Number of Students")
-        st.pyplot(fig3)
-        plt.close(fig3)
+        display_chart(fig3)
 
     with c4:
-        fig4, ax4 = plt.subplots(figsize=(6, 4))
+        fig4, ax4 = create_chart()
         ax4.scatter(
             filtered_df["Hours_Studied"],
             filtered_df["Exam_Score"],
@@ -453,8 +461,7 @@ def render_task_2(cleaned_df):
         ax4.set_title("Hours Studied vs Exam Score")
         ax4.set_xlabel("Hours Studied")
         ax4.set_ylabel("Exam Score")
-        st.pyplot(fig4)
-        plt.close(fig4)
+        display_chart(fig4)
 
     st.subheader("Comparative Summary: Average Exam Score by Parental Involvement")
     parental_summary = (
