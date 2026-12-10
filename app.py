@@ -12,8 +12,8 @@ st.set_page_config(
 )
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-# CSV_PATH = os.path.join(os.path.dirname(BASE_DIR), "Student.csv")
-CSV_PATH = os.path.join(BASE_DIR, "Student.csv")
+CSV_PATH = os.path.join(os.path.dirname(BASE_DIR), "Student.csv")
+# CSV_PATH = os.path.join(BASE_DIR, "Student.csv")
 DB_PATH = os.path.join(BASE_DIR, "student_performance.db")
 
 
